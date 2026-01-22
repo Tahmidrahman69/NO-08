@@ -1,316 +1,388 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOOM TECH</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-
-
+    <title>Flavor House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Reset and base styles */
+        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
             line-height: 1.6;
             color: #333;
+            background-color: #000;
         }
-        a {
-            text-decoration: none;
-            color: inherit;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-
         /* Navbar */
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
+        .navbar {
+            background-color: #000;
+            color: #FFD700;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
         }
-        nav {
+        .navbar .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
         }
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #007bff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
         }
-
-        .menu {
-            display: flex;
+        .nav-links {
             list-style: none;
+            display: flex;
         }
-        .menu li {
+        .nav-links li {
             margin-left: 2rem;
-            
         }
-        .menu a {
-            padding: 0.5rem 1rem;
-            transition: background-color 0.3s;
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
         }
-        .menu a:hover {
-            background-color: #0056b3;
-            border-radius: 4px;
-            color: white;
+        .nav-links a:hover {
+            color: #FFA500;
         }
-
         /* Hero Section */
         .hero {
-            background: linear-gradient(to right, #007bff, #0056b3);
-            color: white;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1200x600?text=Restaurant+Hero+Image') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 4rem 2rem;
+            color: #FFD700;
+            padding-top: 80px; /* Account for fixed navbar */
         }
-        .hero h1 {
-            font-size: 2.5rem;
+        .hero-content h1 {
+            font-size: 3rem;
             margin-bottom: 1rem;
+            font-weight: 700;
         }
-        .hero p {
+        .hero-content p {
             font-size: 1.2rem;
             margin-bottom: 2rem;
         }
-        .hero .btn {
-            background-color: #fff;
-            color: #007bff;
-            padding: 0.75rem 1.5rem;
-            border-radius: 4px;
-            font-weight: bold;
-            transition: background-color 0.3s;
+        .btn {
+            background-color: #FFA500;
+            color: #000;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
         }
-        .hero .btn:hover {
-            background-color: #e9ecef;
+        .btn:hover {
+            background-color: #FFD700;
         }
-
-        .hero-title {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 1rem;
-            font-family: 'Orbitron', sans-serif;
+        /* Featured Dishes */
+        .featured {
+            padding: 4rem 0;
+            background-color: #111;
+            color: #FFD700;
         }
-
-        .discover{
-             font-family: 'Poppins', sans-serif !important;
-        }
-
-
-
-        .section-title{
-            text-transform: uppercase;
-            font-weight: 700;
-            color:#007bff;
-           font-family: 'Orbitron', sans-serif;
-
-
-
-        }
-        /* Products Section */
-        .products {
-            padding: 4rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .products h2 {
+        .section-title {
             text-align: center;
+            font-size: 2.5rem;
             margin-bottom: 2rem;
-            font-size: 2rem;
+            font-weight: 700;
         }
-        .product-grid {
+        .dishes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
-        .product-card {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+        .dish-card {
+            background-color: #222;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
         }
-        .product-card:hover {
-            transform: translateY(-5px);
+        .dish-card:hover {
+            transform: translateY(-10px);
         }
-        .product-card img {
+        .dish-card img {
             width: 100%;
-            height: 200px;
-            object-fit: contain;
+            height: 300px;
+            object-fit: cover;
         }
-        .product-info {
-            padding: 1rem;
+        .dish-card-content {
+            padding: 1.5rem;
         }
-        .product-info h3 {
+        .dish-card h3 {
+            font-size: 1.5rem;
             margin-bottom: 0.5rem;
         }
-        .product-info .price {
-            font-weight: bold;
-            color: #007bff;
+        .dish-card p {
             margin-bottom: 1rem;
         }
-        .product-info .btn {
-            background-color: #007bff;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            display: inline-block;
-            transition: background-color 0.3s;
-        }
-        .product-info .btn:hover {
-            background-color: #0056b3;
-        }
-        .product-title {
-            font-weight: 800; 
-            font-size: 1.rem;
-        }
-
-
-
-        /* Footer */
-        footer {
-            background-color: #333;
-            color: white;
+        /* Why Choose Us */
+        .why-choose {
+            padding: 4rem 0;
+            background-color: #000;
+            color: #FFD700;
             text-align: center;
-            padding: 2rem;
-        }
-        footer p {
-            margin-bottom: 1rem;
-        }
-        footer .links {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-        }
-        footer .links li {
-            margin: 0 1rem;
         }
 
-        /* Responsive Design */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .why-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-item p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .why-choose .section-title {
+            text-align: center;
+        }
+
+        .why-subtitle {
+            color: #FFD700;
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        .why-choose .container {
+            display: block;
+            flex-wrap: wrap; 
+            gap: 2rem; 
+        }
+        .why-item {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+        /* .why-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        } */
+        /* Reviews */
+        .reviews {
+            padding: 4rem 0;
+            background-color: #111;
+            color: #FFD700;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .review-card {
+            background-color: #222;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px) scale(1.03); 
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3); 
+            background-color: #2a2a2a;
+}
+
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .review-card .author {
+            font-weight: 600;
+        }
+        /* Footer */
+        .footer {
+            background-color: #000;
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #FFA500;
+        }
+        /* Responsive */
         @media (max-width: 768px) {
-            nav {
+            .navbar .container {
                 flex-direction: column;
-                padding: 1rem;
             }
-            .menu {
+            .nav-links {
                 margin-top: 1rem;
             }
-            .menu li {
-                margin-left: 0;
-                margin-right: 1rem;
+            .nav-links li {
+                margin-left: 1rem;
             }
-            .hero h1 {
+            .hero-content h1 {
                 font-size: 2rem;
             }
-            .hero p {
+            .hero-content p {
                 font-size: 1rem;
             }
-            .products {
-                padding: 2rem 1rem;
+            .section-title {
+                font-size: 2rem;
             }
-            .product-grid {
+            .dishes-grid, .reviews-grid {
                 grid-template-columns: 1fr;
             }
-            footer .links {
+            .footer .container {
                 flex-direction: column;
+                gap: 1rem;
             }
-            footer .links li {
-                margin: 0.5rem 0;
+
+            .why-grid{
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <header class="header">
+    <!-- Navbar -->
     <nav class="navbar">
-        <div class="logo">BOOM TECH</div>
-
-        <ul class="menu">
-            
-            <li><a href="product.html">Products</a></li>
-            <li><a href="About.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="cart.html">Cart</a></li>
-        </ul>
+        <div class="container">
+            <div class="logo">Flavor House</div>
+            <ul class="nav-links">
+                
+                <li><a href="about.html">About </a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
     </nav>
-</header>
 
-
-    <section class="hero">
-        <h1 class="hero-title">WELCOME TO OUR STORE</h1>
-        <p class="discover">Discover amazing products at unbeatable prices.</p>
-        <a href="product.html" class="btn">Shop Now</a>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome To Flavor House</h1>
+                <p>Experience exquisite flavors in a premium dining atmosphere.</p>
+                <a href="menu.html" class="btn">Explore Menu</a>
+            </div>
+        </div>
     </section>
 
-    <section class="products">
-        <h2 class="section-title">Top Picks for You</h2>
-        <div class="product-grid">
-            <div class="product-card">
-                <img src="images/pc.jpg" alt="Product 1">
-                <div class="product-info">
-                    <h3 class="product-title ">Lenovo Legion Tower 5i</h3>
-                    <p>This high-performance gaming PC
-                        comes in a premium black chassis
-                        with RGB lighting</p>
-                    <p class="price">$29.99</p>
-                    <a href="cart.html" class="btn">Add to Cart</a>
+    <!-- Featured Dishes -->
+    <section class="featured" id="featured">
+        <div class="container">
+            <h2 class="section-title">Signature Creations</h2>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <img src="image/Signature Steak.jpg" alt="Dish 1">
+                    <div class="dish-card-content">
+                        <h3>Signature Steak</h3>
+                        <p>Tender, juicy steak grilled to perfection.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="images/monitor.jpg" alt="Product 2">
-                <div class="product-info">
-                    <h3>ASUS ROG Swift 32” 4K OLED Gaming Monitor</h3>
-                    <p>Premium 32-inch 4K OLED gaming monitor
-                       delivering ultra-fast refresh rates and
-                       stunning </p>
-                    <p class="price">$39.99</p>
-                    <a href="cart.html" class="btn">Add to Cart</a>
+                <div class="dish-card">
+                    <img src="image/Seafood Platter.jpg" alt="Dish 2">
+                    <div class="dish-card-content">
+                        <h3>Seafood Platter</h3>
+                        <p>Fresh seafood selection with a gourmet twist.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="images/pc-2.jpg" alt="Product 3">
-                <div class="product-info">
-                    <h3>HERB GARDEN USA Esports Gaming P</h3>
-                    <p>High-performance esports gaming PC
-                       designed for smooth gameplay, fast
-                    </p>
-                    <p class="price">$49.99</p>
-                    <a href="cart.html" class="btn">Add to Cart</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="images/laptop.jpg" alt="Product 4">
-                <div class="product-info">
-                    <h3>ASUS ROG Strix G16 (2025) Gaming Laptop</h3>
-                    <p>High-performance gaming laptop 
-                       featuring powerful hardware,
-                       fast display, efficient</p>
-                    <p class="price">$59.99</p>
-                    <a href="cart.html" class="btn">Add to Cart</a>
+                <div class="dish-card">
+                    <img src="image/Vegetarian Delight.avif" alt="Dish 3">
+                    <div class="dish-card-content">
+                        <h3>Vegetarian Delight</h3>
+                        <p>Healthy and delicious plant-based options.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 BOOM TECH(TAHMID). All rights reserved.</p>
-        <ul class="links">
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Support</a></li>
-        </ul>
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+    <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+
+        <div class="why-grid">
+            <div class="why-item">
+                <h3>Fresh Ingredients</h3>
+                <p>We use only the freshest, locally sourced ingredients.</p>
+            </div>
+
+            <div class="why-item">
+                <h3>Expert Chefs</h3>
+                <p>Our chefs bring years of experience and creativity to every dish.</p>
+            </div>
+
+            <div class="why-item">
+                <h3>Premium Service</h3>
+                <p>Enjoy exceptional service in a luxurious setting.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Customer Reviews -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p>"Amazing food and atmosphere. Highly recommend!"</p>
+                    <div class="author">- Al Sadi Hrridhy</div>
+                </div>
+                <div class="review-card">
+                    <p>"The best dining experience I've ever had."</p>
+                    <div class="author">- Ferdus Wahid Fahim</div>
+                </div>
+                <div class="review-card">
+                    <p>"Fresh ingredients and excellent service."</p>
+                    <div class="author">- Tanvir Hassan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div>&copy; 2026 Flavor House(TAHMID). All rights reserved.</div>
+            <ul class="footer-links">
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+        </div>
     </footer>
 </body>
 </html>
-```

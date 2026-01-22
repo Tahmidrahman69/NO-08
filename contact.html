@@ -3,82 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For icons -->
+    <title>Flavor House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #FFD700;
+            background-color: #000;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Navbar */
+        .navbar {
+            background-color: #000;
+            color: #FFD700;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #FFA500;
+        }
+        /* Page Header */
+        .page-header {
+            padding: 6rem 0 2rem;
+            text-align: center;
+            background-color: #000;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .page-header p {
+            font-size: 1.2rem;
+            color: #FFA500;
+        }
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 0;
+            background-color: #111;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        /* Contact Form */
+        .contact-form {
+            background-color: #222;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .contact-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            background-color: #333;
+            color: #FFD700;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .send-btn {
+            background-color: #FFA500;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            width: 100%;
+        }
+        .send-btn:hover {
+            background-color: #FFD700;
+            transform: translateY(-2px);
+        }
+        /* Restaurant Info */
+        .restaurant-info {
+            background-color: #222;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .restaurant-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .info-item {
+            margin-bottom: 1.5rem;
+        }
+        .info-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #FFA500;
+        }
+        .info-item p {
+            margin-bottom: 0.5rem;
+        }
+        /* Map Placeholder */
+        .map-placeholder {
+            background-color: #333;
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        /* Footer */
+        .footer {
+            background-color: #000;
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #FFA500;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links li {
+                margin-left: 1rem;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .contact-form,
+            .restaurant-info {
+                padding: 1.5rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header class="header">
+    <!-- Navbar -->
+    <nav class="navbar">
         <div class="container">
-            <h1 class="logo">BOOM TECH</h1>
-            <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="product.html" class="nav-link">Products</a>
-                <a href="About.html" class="nav-link">About</a> 
-                <a href="cart.html" class="nav-link">Cart</a>
-            </nav>
+            <div class="logo">Flavor House</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
-    <main class="contact-page">
+    <!-- Page Header -->
+    <section class="page-header">
         <div class="container">
-            <div class="page-header">
-                <h2 class="page-title">Contact Us</h2>
-                <p class="page-subtitle">Get in touch with us for any inquiries, support, or feedback.
-</p>
-            </div>
-            
-            <div class="contact-content">
-                <!-- Contact Information Section -->
-                <section class="contact-info">
-                    <h3>Get in Touch</h3>
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <strong>Address</strong>
-                            <p>123 Ecommerce St, City, State 12345</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <strong>Phone</strong>
-                            <p>+1 (123) 456-7890</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <strong>Email</strong>
-                            <p>support@ecommercestore.com</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <strong>Working Hours</strong>
-                            <p>Mon-Fri: 9AM - 6PM</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Social Media Icons -->
-                    <div class="social-media">
-                        <h4>Follow Us</h4>
-                        <a href="https://www.facebook.com/boomtech69" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                        <a href="" class="social-link"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    </div>
-                    
-                    <!-- FAQ/Support Note -->
-                    <div class="support-note">
-                        <p>Need help? Check our <a href="#">FAQ</a> or contact support.</p>
-                    </div>
-                </section>
-                
-                <!-- Contact Form Section -->
-                <section class="contact-form">
-                    <h3>Send Us a Message</h3>
-                    <form id="contact-form">
+            <h1>Contact Us</h1>
+            <p>Get in touch with us for reservations or inquiries</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <form>
                         <div class="form-group">
                             <label for="full-name">Full Name</label>
                             <input type="text" id="full-name" name="full-name" required>
@@ -88,43 +275,54 @@
                             <input type="email" id="email" name="email" required>
                         </div>
                         <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <textarea id="message" name="message" required></textarea>
                         </div>
-                        <button type="submit" class="btn submit-btn">Send Message</button>
+                        <button type="submit" class="send-btn">Send Message</button>
                     </form>
-                    
-                    <!-- Success Message (hidden by default) -->
-                    <div class="success-message" id="success-message" style="display: none;">
-                        <i class="fas fa-check-circle"></i>
-                        <h4>Thank you!</h4>
-                        <p>Your message has been sent successfully. We'll get back to you soon.</p>
+                </div>
+                <!-- Restaurant Info -->
+                <div class="restaurant-info">
+                    <h2>Visit Us</h2>
+                    <div class="info-item">
+                        <h3>Address</h3>
+                        <p>123 Flavor Street, Gourmet City, GC 12345</p>
                     </div>
-                </section>
-            </div>
-            
-            <!-- Google Map Embed -->
-            <section class="map-section">
-                <h3>Find Us</h3>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.241264875!2d-73.98785368459375!3d40.75058097932847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </section>
-            <!-- Back to Home Button -->
-            <div class="back-home">
-                <a href="index.html" class="btn back-btn">Back to Home</a>
+                    <div class="info-item">
+                        <h3>Phone</h3>
+                        <p>01757157240</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Email</h3>
+                        <p>tahmidrahman9898@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Opening Hours</h3>
+                        <p>Monday - Friday: 11:00 AM - 10:00 PM</p>
+                        <p>Saturday - Sunday: 12:00 PM - 11:00 PM</p>
+                    </div>
+                    <!-- Google Map Placeholder -->
+                    <div class="map-placeholder">
+                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d923972.1926660435!2d87.56513557812497!3d25.22795150000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fb61d8304ce999%3A0xe8afb6da8a3c797!2sThe%20flavour%20house!5e0!3m2!1sen!2sbd!4v1769079896364!5m2!1sen!2sbd" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
             </div>
         </div>
-    </main>
+    </section>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 BOOM TECH(TAHMID). All rights reserved.</p>
+            <div>&copy; 2026 Flavor House(TAHMID). All rights reserved.</div>
+            <ul class="footer-links">
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

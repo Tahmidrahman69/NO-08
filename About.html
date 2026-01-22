@@ -3,129 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For icons -->
+    <title>Flavor House </title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #000;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Navbar */
+        .navbar {
+            background-color: #000;
+            color: #FFD700;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #FFA500;
+        }
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+            color: #FFD700;
+        }
+        .section:nth-child(even) {
+            background-color: #111;
+        }
+        .section:nth-child(odd) {
+            background-color: #000;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+        .story, .mission, .chef, .environment {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .story-content, .mission-content, .chef-content, .environment-content {
+            flex: 1 1 500px;
+        }
+        .story img, .chef img, .environment img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        /* Footer */
+        .footer {
+            background-color: #000;
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #FFA500;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links li {
+                margin-left: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .story, .mission, .chef, .environment {
+                flex-direction: column;
+            }
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header class="header">
+    <!-- Navbar -->
+    <nav class="navbar">
         <div class="container">
-            <h1 class="logo">BOOM TECH</h1>
-            <nav class="nav">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="product.html" class="nav-link">Products</a>
-                <a href="cart.html" class="nav-link">Cart</a>
-                <a href="contact.html" class="nav-link">Contact</a>
-            </nav>
+            <div class="logo">Flavor House</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
         </div>
-    </header>
+    </nav>
 
-    <main class="about-page">
+    <!-- Restaurant Story -->
+    <section class="section story" id="about">
         <div class="container">
-            <!-- Section Title -->
-            <section class="about-header">
-                <h2 class="section-title">About Us</h2>
-                <p class="section-subtitle">Who we are & what we do</p>
-            </section>
-
-            <!-- Company Description -->
-            <section class="company-description">
-                <div class="description-content">
-                    <h3>OUR STORY</h3>
-                    <p>Welcome to BOOM TECH, your trusted online destination for quality products. Founded in 2024, we've been committed to providing exceptional shopping experiences with a focus on customer satisfaction.</p>
-                    <h4>MISSION STATEMENT</h4>
-                    <p>To deliver high-quality products with fast, reliable service while ensuring a secure and enjoyable shopping journey for every customer.</p>
-                    <h4>VISION STATEMENT</h4>
-                    <p>To become the leading ecommerce platform known for innovation, trust, and unparalleled customer service.</p>
+            <h2 class="section-title">Our Story</h2>
+            <div class="story">
+                <div class="story-content">
+                    <p>Founded in 2010, Flavor House has been serving exquisite cuisine with a passion for quality and innovation. Our journey began with a simple idea: to create a dining experience that combines tradition with modernity.</p>
                 </div>
-                <div class="description-image">
-                    <img src="images/BOOM TECH.jfif" alt="About Us Image">
-                </div>
-            </section>
-
-            <!-- Why Choose Us -->
-            <section class="why-choose-us">
-                <h3>Why Choose Us?</h3>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <i class="fas fa-star"></i>
-                        <h4>Quality Products</h4>
-                        <p>We source only the best products to ensure satisfaction.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-truck"></i>
-                        <h4>Fast Delivery</h4>
-                        <p>Quick and reliable shipping to get your orders on time.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-shield-alt"></i>
-                        <h4>Secure Payment</h4>
-                        <p>Safe and encrypted transactions for peace of mind.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-headset"></i>
-                        <h4>24/7 Support</h4>
-                        <p>Our team is here to help whenever you need us.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Our Journey -->
-            <section class="our-journey">
-                <h3>Our Journey</h3>
-                <div class="counters">
-                    <div class="counter">
-                        <span class="counter-number" data-target="13">03</span>
-                        <p>Years of Experience</p>
-                    </div>
-                    <div class="counter">
-                        <span class="counter-number" data-target="50000">1500+</span>
-                        <p>Happy Customers</p>
-                    </div>
-                    <div class="counter">
-                        <span class="counter-number" data-target="100000">1800+</span>
-                        <p>Products Delivered</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Team Section -->
-            <section class="team-section">
-                <h3>Meet Our Team</h3>
-                <div class="team-grid">
-                    <div class="team-member">
-                        <img src="images/ME.jpeg" alt="Team Member">
-                        <h4>Tahmid Rahman</h4>
-                        <p>CEO & Founder</p>
-                    </div>
-                    <div class="team-member">
-                        <img src="images/bro.jpg" alt="Team Member">
-                        <h4>Al Sadi Hriddhy</h4>
-                        <p>Head of Operations</p>
-                    </div>
-                    <div class="team-member">
-                        <img src="images/FAHIM.jpg" alt="Team Member">
-                        <h4>Ferdus Wahid Fahim</h4>
-                        <p>Customer Support Lead</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Call to Action -->
-            <section class="cta-section">
-                <h3>Ready to Shop?</h3>
-                <p>Explore our wide range of products and find what you need.</p>
-                <a href="product.html" class="btn cta-btn">Shop Now</a>
-            </section>
+                <img src="image/bilding.jpg" alt="Restaurant Story">
+            </div>
         </div>
-    </main>
+    </section>
 
+    <!-- Mission & Vision -->
+    <section class="section mission">
+        <div class="container">
+            <h2 class="section-title">Mission & Vision</h2>
+            <div class="mission">
+                <div class="mission-content">
+                    <h3>Mission</h3>
+                    <p>To provide unparalleled dining experiences through fresh ingredients, exceptional service, and culinary excellence.</p>
+                    <h3>Vision</h3>
+                    <p>To be the premier destination for fine dining, inspiring culinary innovation and community connection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef Introduction -->
+    <section class="section chef">
+        <div class="container">
+            <h2 class="section-title">Meet Our Chefs</h2>
+            <div class="chef">
+                <img src="image/chef.jpg" alt="Chef">
+                <div class="chef-content">
+                    <h3>Chef Giovanni Rossi</h3>
+                    <p>With over 10 years of experience, Chef Giovanni brings a wealth of knowledge and creativity to our kitchen. Trained in Italy and renowned worldwide, he crafts each dish with precision and passion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Environment -->
+    <section class="section environment">
+        <div class="container">
+            <h2 class="section-title">Our Environment</h2>
+            <div class="environment">
+                <div class="environment-content">
+                    <p>Step into our elegant dining room, where modern design meets warm ambiance. Our space is designed to provide comfort and sophistication for every occasion.</p>
+                </div>
+                <img src="image/dining.avif" alt="Dining Room">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 BOOM TECH(TAHMID). All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+        <div class="
